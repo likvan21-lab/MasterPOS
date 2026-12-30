@@ -1,34 +1,37 @@
+
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-    username:{
+    username: {
         type: String,
-        required: true
-    },
-    email:{
-        type:String,
         required: true,
-        unique: true
+        trim: true
     },
-    password:{
+    email: {
         type: String,
-        required: true
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
     },
-    role:{
+    password: {
+        type: String,
+        required: true,
+        select: false
+    },
+    role: {
         type: String,
         enum: ["admin", "cashier"],
         default: "cashier"
     }
-},{
-   timestamps: true 
-}
-);
+}, {
+    timestamps: true
+});
 
-//createdAt, updatedAt
-// 5. Create and export the User model
 const User = mongoose.model('User', userSchema);
 
 module.exports = User;
+
 
 //we have
 /*

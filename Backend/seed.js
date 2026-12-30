@@ -1,55 +1,43 @@
 
 const mongoose = require("mongoose");
+require("dotenv").config();
+
 const User = require("./model/User");
 
 const seedUsers = async () => {
     try {
-        await mongoose.connect("mongodb://127.0.0.1:27017/testdb");
+        await mongoose.connect(process.env.MONGODB_URI);
 
-        // Clear existing users (optional)
-        await User.deleteMany({});
+        console.log("MongoDB connected!");
 
-        // Insert dummy users
-        await User.insertMany([
-            {
-                username: "admin",
-                email: "admin@example.com",
-                password: "123456",
-                role: "admin"
-            },
-            {
-                username: "john",
-                email: "john@example.com",
-                password: "123456",
-                role: "cashier"
-            },
-            {
-                username: "sarah",
-                email: "sarah@example.com",
-                password: "123456",
-                role: "cashier"
-            },
-            {
-                username: "david",
-                email: "david@example.com",
-                password: "123456",
-                role: "cashier"
-            },
-            {
-                username: "lisa",
-                email: "lisa@example.com",
-                password: "123456",
-                role: "cashier"
-            }
-        ]);
+        // Find existing test account
+        const user = await User.findOne({
+            email: "admin01@example.com"
+        });
 
-        console.log("Dummy users seeded successfully!");
+        if (!user) {
+            console.log("User not found. Please signup first.");
+            return;
+        }
+
+        // Promote existing account to admin
+        user.role = "admin";
+        await user.save();
+
+        console.log("User role updated to admin successfully!");
+
+        console.log({
+            username: user.username,
+            email: user.email,
+            role: user.role
+        });
 
     } catch (error) {
-        console.error(error);
+        console.error("Seed error:", error.message);
     } finally {
         await mongoose.disconnect();
+        console.log("MongoDB disconnected.");
     }
 };
 
-module.exports = { seedUsers };
+seedUsers();
