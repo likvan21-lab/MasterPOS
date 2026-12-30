@@ -1,0 +1,46 @@
+[
+  {
+    "_id": {
+      "$oid": "6b11554301f7ac0dc2ada709"
+    },
+    "name": "Coca-Cola 330ml",
+    "category": {
+      "$oid": "6b11554301f7ac0dc2ada6fa"
+    },
+    "code": "BEV-001",
+    "imageUrl": "",
+    "costPrice": 0.35,
+    "salePrice": 0.75,
+    "currentStock": 120,
+    "note": "Chilled can",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-03T11:40:51.680Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T11:40:51.680Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b11554301f7ac0dc2ada70a"
+    },
+    "name": "Dasani Water 500ml",
+    "category": {
+      "$oid": "6b11554301f7ac0dc2ada6fa"
+    },
+    "code": "BEV-002",
+    "imageUrl": "",
+    "costPrice": 0.2,
+    "salePrice": 0.5,
+    "currentStock": 200,
+    "note": "",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-03T11:40:51.680Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T11:40:51.680Z"
+    }
+  }
+]
